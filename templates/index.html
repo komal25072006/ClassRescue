@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassRescue AI – Smart College Timetable Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+                <div class="brand-logo-box">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+                <div>
+                    <h4>ClassRescue <span style="color:#a78bfa;">AI</span></h4>
+                    <small>Autonomous Scheduler</small>
+                </div>
+            </div>
+            <button class="btn btn-sm btn-outline-light d-lg-none" id="closeSidebarBtn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav nav flex-column">
+        <div class="sidebar-section-label">Overview</div>
+        <a class="nav-link active" href="#section-dashboard"><i class="bi bi-grid-1x2-fill"></i> Dashboard & KPIs</a>
+        <a class="nav-link" href="#section-disruption"><i class="bi bi-chat-square-dots-fill"></i> AI Rescue Assistant</a>
+        <a class="nav-link" href="#section-timetable"><i class="bi bi-calendar3-week-fill"></i> College Timetable</a>
+
+        <div class="sidebar-section-label mt-2">Intelligence</div>
+        <a class="nav-link" href="#section-comparison"><i class="bi bi-layout-split"></i> Before vs After</a>
+        <a class="nav-link" href="#section-heatmap"><i class="bi bi-grid-3x3-gap-fill"></i> Resource Heatmap</a>
+        <a class="nav-link" href="#section-analytics"><i class="bi bi-bar-chart-fill"></i> Analytics</a>
+
+        <div class="sidebar-section-label mt-2">Operations</div>
+        <a class="nav-link" href="#section-notices"><i class="bi bi-bell-fill"></i> Student Notices</a>
+        <a class="nav-link" href="#section-history"><i class="bi bi-clock-history"></i> History & Undo</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="btn btn-violet btn-sm w-100 mb-2" id="btnUndoSidebar" disabled>
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Undo Last Change
+        </button>
+        <button class="btn btn-outline-light btn-sm w-100" id="btnResetDemo">
+            <i class="bi bi-arrow-repeat me-1"></i> Reset Initial Data
+        </button>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Professional SaaS Header -->
+    <header class="top-bar d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-navy btn-sm d-lg-none" id="openSidebarBtn">
+                <i class="bi bi-list"></i>
+            </button>
+            <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <h4 class="mb-0 fw-bold" style="color: var(--navy-900);">ClassRescue AI</h4>
+                    <span class="ai-status-pill">
+                        <span class="pulse-dot"></span> AI Conflict Engine Ready
+                    </span>
+                </div>
+                <small class="text-muted">Intelligent disruption detection, conflict-free rescheduling & instant student alerts</small>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge rounded-pill px-3 py-2" id="simulationBadge"
+                  style="display:none; background:#fef3c7; color:#92400e; border:1px solid #fde68a;">
+                <i class="bi bi-flask me-1"></i> What-If Simulation Mode
+            </span>
+            <button class="btn btn-outline-secondary btn-sm rounded-3" id="btnUndoTop" disabled>
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Undo
+            </button>
+            <span class="badge bg-light text-dark border px-2 py-2 d-none d-md-inline-flex align-items-center gap-1">
+                <i class="bi bi-person-circle text-primary"></i> {{ coordinator | default('Coordinator') }}
+            </span>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm rounded-3">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <!-- Notification Alert Banner -->
+    <div id="alertBanner" class="mb-3"></div>
+
+    <!-- Section: Statistic Cards -->
+    <section id="section-dashboard">
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="kpi-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="kpi-label">Total Classes</span>
+                        <div class="kpi-icon navy"><i class="bi bi-mortarboard-fill"></i></div>
+                    </div>
+                    <div class="kpi-value" id="kpiTotalClasses">-</div>
+                    <small class="text-muted">Active batches</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="kpi-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="kpi-label">Total Teachers</span>
+                        <div class="kpi-icon navy"><i class="bi bi-people-fill"></i></div>
+                    </div>
+                    <div class="kpi-value" id="kpiTotalTeachers">-</div>
+                    <small class="text-muted">Department faculty</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="kpi-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="kpi-label">Avail. Teachers</span>
+                        <div class="kpi-icon success"><i class="bi bi-person-check-fill"></i></div>
+                    </div>
+                    <div class="kpi-value" style="color: var(--emerald-600);" id="kpiAvailTeachers">-</div>
+                    <small class="text-muted">Have free slots</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="kpi-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="kpi-label">Avail. Rooms</span>
+                        <div class="kpi-icon"><i class="bi bi-door-open-fill"></i></div>
+                    </div>
+                    <div class="kpi-value" style="color: var(--violet-700);" id="kpiAvailRooms">-</div>
+                    <small class="text-muted">Rooms & labs free</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="kpi-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="kpi-label">Active Disruptions</span>
+                        <div class="kpi-icon danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    </div>
+                    <div class="kpi-value" style="color: var(--red-600);" id="kpiActiveDisruptions">-</div>
+                    <small class="text-muted">Needs attention</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="kpi-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="kpi-label">Resolved</span>
+                        <div class="kpi-icon"><i class="bi bi-patch-check-fill"></i></div>
+                    </div>
+                    <div class="kpi-value" style="color: var(--violet-600);" id="kpiResolvedDisruptions">-</div>
+                    <small class="text-muted">Auto-rescheduled</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: AI Assistant Chat + Replacement Recommendation Panel -->
+    <section id="section-disruption">
+        <div class="row g-3 mb-4">
+            <!-- Left: Modern AI Assistant Chat -->
+            <div class="col-lg-5">
+                <div class="panel-card h-100 mb-0">
+                    <div class="panel-header">
+                        <h5><i class="bi bi-robot me-2"></i>ClassRescue AI Assistant</h5>
+                        <div class="form-check form-switch text-white mb-0">
+                            <input class="form-check-input" type="checkbox" id="whatIfToggle">
+                            <label class="form-check-label small" for="whatIfToggle">What-If Mode</label>
+                        </div>
+                    </div>
+                    <div class="p-3 d-flex flex-column justify-content-between" style="min-height: 410px;">
+                        <div>
+                            <div class="chat-window mb-3" id="aiChatWindow">
+                                <div class="chat-bubble ai">
+                                    <div class="fw-bold small mb-1" style="color: var(--violet-700);">
+                                        <i class="bi bi-stars me-1"></i>ClassRescue AI
+                                    </div>
+                                    Hello Coordinator! Report any faculty leave, room unavailability, or lab failure in plain English. I will detect affected classes and recommend conflict-free replacements.
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <button type="button" class="sample-chip" data-msg="Patil sir is on leave after 11.">Patil leave after 11</button>
+                                <button type="button" class="sample-chip" data-msg="Room 302 is unavailable today.">Room 302 unavailable</button>
+                                <button type="button" class="sample-chip" data-msg="Lab 2 computers are not working.">Lab 2 failure</button>
+                                <button type="button" class="sample-chip" data-msg="Kulkarni sir is unavailable between 11 and 1.">Kulkarni 11–1</button>
+                                <button type="button" class="sample-chip" data-msg="Someone is on leave.">Unclear test</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="disruptionInput"
+                                   placeholder="Type a disruption (e.g., Patil sir is on leave after 11)...">
+                            <button class="btn btn-violet px-3" id="btnAnalyze">
+                                <i class="bi bi-send-fill me-1"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: AI-Powered Replacement Recommendation Panel -->
+            <div class="col-lg-7">
+                <div class="panel-card h-100 mb-0">
+                    <div class="panel-header">
+                        <h5><i class="bi bi-stars me-2"></i>AI Replacement Recommendation Panel</h5>
+                        <span class="small text-light">Conflict-Checked & Ranked</span>
+                    </div>
+                    <div class="p-3" id="analysisResultArea">
+                        <div class="text-center py-5 text-muted">
+                            <div class="mb-2" style="font-size: 2.2rem; color: var(--violet-500);">
+                                <i class="bi bi-magic"></i>
+                            </div>
+                            <h6 class="fw-bold" style="color: var(--navy-900);">Ready for Disruption Analysis</h6>
+                            <p class="small mb-0">
+                                Send a message in the AI Assistant chat or click a quick scenario chip to view Smart Impact Analysis and ranked replacement options.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Weekly/Daily Color-Coded Calendar Timetable -->
+    <section id="section-timetable">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h5><i class="bi bi-calendar3-week me-2"></i>College Timetable – Color-Coded Calendar</h5>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge bg-danger">Red = Affected</span>
+                    <span class="badge" style="background: var(--violet-600);">Violet = Updated</span>
+                    <div class="btn-group btn-group-sm ms-2" role="group">
+                        <button type="button" class="btn btn-light active" id="btnViewCalendar">Calendar</button>
+                        <button type="button" class="btn btn-outline-light" id="btnViewTable">Table</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3">
+                <!-- Calendar Grid View -->
+                <div id="calendarGridContainer" class="table-responsive"></div>
+
+                <!-- Classic Table View (toggleable) -->
+                <div id="tableListContainer" class="table-responsive" style="display:none;">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Time</th>
+                                <th>Class</th>
+                                <th>Subject</th>
+                                <th>Type</th>
+                                <th>Faculty</th>
+                                <th>Room / Lab</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liveTimetableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Before vs After Comparison -->
+    <section id="section-comparison">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h5><i class="bi bi-layout-split me-2"></i>Before vs After Timetable Comparison</h5>
+                <span class="small text-light" id="comparisonModeLabel">Original vs Current Live Schedule</span>
+            </div>
+            <div class="p-3">
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <h6 class="fw-bold text-secondary mb-2"><i class="bi bi-clock me-1"></i>Original Timetable (Before)</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr><th>Time</th><th>Class</th><th>Subject</th><th>Faculty</th><th>Room</th></tr>
+                                </thead>
+                                <tbody id="beforeTimetableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h6 class="fw-bold mb-2" style="color: var(--violet-700);"><i class="bi bi-check2-square me-1"></i>Updated Timetable (After)</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr><th>Time</th><th>Class</th><th>Subject</th><th>Faculty</th><th>Room</th></tr>
+                                </thead>
+                                <tbody id="afterTimetableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Resource Availability Heatmap -->
+    <section id="section-heatmap">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h5><i class="bi bi-grid-3x3-gap me-2"></i>Resource Availability Heatmap</h5>
+                <div class="d-flex gap-2 small flex-wrap">
+                    <span class="badge bg-success">Green = Free</span>
+                    <span class="badge" style="background: var(--violet-600);">Violet = Scheduled</span>
+                    <span class="badge bg-danger">Red = Disrupted</span>
+                    <span class="badge bg-secondary">Grey = Not Free</span>
+                </div>
+            </div>
+            <div class="p-3">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <h6 class="fw-bold mb-2" style="color: var(--navy-900);">Faculty Availability</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light" id="teacherHeatmapHead"></thead>
+                                <tbody id="teacherHeatmapBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h6 class="fw-bold mb-2" style="color: var(--navy-900);">Classroom & Laboratory Availability</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light" id="roomHeatmapHead"></thead>
+                                <tbody id="roomHeatmapBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Analytics Charts -->
+    <section id="section-analytics">
+        <div class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="panel-card h-100 mb-0">
+                    <div class="panel-header">
+                        <h5><i class="bi bi-bar-chart-line me-2"></i>Faculty Workload Distribution</h5>
+                    </div>
+                    <div class="p-3">
+                        <canvas id="workloadChart" height="170"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="panel-card h-100 mb-0">
+                    <div class="panel-header">
+                        <h5><i class="bi bi-pie-chart me-2"></i>Disruption Resolution Summary</h5>
+                    </div>
+                    <div class="p-3 d-flex justify-content-center">
+                        <div style="max-width: 260px; width: 100%;">
+                            <canvas id="disruptionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Student Notices -->
+    <section id="section-notices">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h5><i class="bi bi-megaphone me-2"></i>Student Notification Alerts</h5>
+                <span class="small text-light">Auto-generated on timetable approval</span>
+            </div>
+            <div class="p-3" id="noticesContainer">
+                <p class="text-muted mb-0">No student notices generated yet. Approve a timetable update to generate notices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Undo & History -->
+    <section id="section-history">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h5><i class="bi bi-clock-history me-2"></i>Modification History & Smart Undo</h5>
+                <button class="btn btn-sm btn-outline-light" id="btnUndoHistory" disabled>
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Undo Latest
+                </button>
+            </div>
+            <div class="p-3" id="historyContainer">
+                <p class="text-muted mb-0">No timetable modifications recorded yet.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

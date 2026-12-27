@@ -1,0 +1,182 @@
+{
+  "time_slots": [
+    "09:00-10:00",
+    "10:00-11:00",
+    "11:15-12:15",
+    "12:15-13:15",
+    "14:00-15:00",
+    "15:00-16:00"
+  ],
+  "classes": [
+    { "id": "TY-CS-A", "name": "TY CS-A", "size": 55, "department": "CS" },
+    { "id": "SY-CS-B", "name": "SY CS-B", "size": 50, "department": "CS" },
+    { "id": "FY-IT-A", "name": "FY IT-A", "size": 45, "department": "IT" }
+  ],
+  "rooms": [
+    { "id": "Room 101", "type": "classroom", "capacity": 65 },
+    { "id": "Room 102", "type": "classroom", "capacity": 60 },
+    { "id": "Room 103", "type": "classroom", "capacity": 50 },
+    { "id": "Lab 1", "type": "lab", "capacity": 60 },
+    { "id": "Lab 2", "type": "lab", "capacity": 55 }
+  ],
+  "teachers": [
+    { "id": "Prof. Sharma", "department": "CS", "covered_count": 1 },
+    { "id": "Prof. Deshmukh", "department": "CS", "covered_count": 0 },
+    { "id": "Prof. Kulkarni", "department": "CS", "covered_count": 2 },
+    { "id": "Prof. Nair", "department": "IT", "covered_count": 0 },
+    { "id": "Prof. Joshi", "department": "IT", "covered_count": 1 },
+    { "id": "Prof. Verma", "department": "Math", "covered_count": 0 }
+  ],
+  "entries": [
+    {
+      "id": "e1",
+      "slot": "09:00-10:00",
+      "class_id": "TY-CS-A",
+      "subject": "Data Structures",
+      "department": "CS",
+      "is_lab": false,
+      "teacher": "Prof. Sharma",
+      "room": "Room 101"
+    },
+    {
+      "id": "e2",
+      "slot": "09:00-10:00",
+      "class_id": "SY-CS-B",
+      "subject": "DBMS Lab",
+      "department": "CS",
+      "is_lab": true,
+      "teacher": "Prof. Kulkarni",
+      "room": "Lab 2"
+    },
+    {
+      "id": "e3",
+      "slot": "09:00-10:00",
+      "class_id": "FY-IT-A",
+      "subject": "Discrete Math",
+      "department": "Math",
+      "is_lab": false,
+      "teacher": "Prof. Verma",
+      "room": "Room 102"
+    },
+    {
+      "id": "e4",
+      "slot": "10:00-11:00",
+      "class_id": "TY-CS-A",
+      "subject": "Algorithms Lab",
+      "department": "CS",
+      "is_lab": true,
+      "teacher": "Prof. Deshmukh",
+      "room": "Lab 2"
+    },
+    {
+      "id": "e5",
+      "slot": "10:00-11:00",
+      "class_id": "SY-CS-B",
+      "subject": "Operating Systems",
+      "department": "CS",
+      "is_lab": false,
+      "teacher": "Prof. Sharma",
+      "room": "Room 102"
+    },
+    {
+      "id": "e6",
+      "slot": "10:00-11:00",
+      "class_id": "FY-IT-A",
+      "subject": "Web Tech",
+      "department": "IT",
+      "is_lab": false,
+      "teacher": "Prof. Nair",
+      "room": "Room 103"
+    },
+    {
+      "id": "e7",
+      "slot": "11:15-12:15",
+      "class_id": "TY-CS-A",
+      "subject": "Computer Networks",
+      "department": "CS",
+      "is_lab": false,
+      "teacher": "Prof. Kulkarni",
+      "room": "Room 101"
+    },
+    {
+      "id": "e8",
+      "slot": "11:15-12:15",
+      "class_id": "SY-CS-B",
+      "subject": "Linear Algebra",
+      "department": "Math",
+      "is_lab": false,
+      "teacher": "Prof. Verma",
+      "room": "Room 102"
+    },
+    {
+      "id": "e9",
+      "slot": "11:15-12:15",
+      "class_id": "FY-IT-A",
+      "subject": "Python Lab",
+      "department": "IT",
+      "is_lab": true,
+      "teacher": "Prof. Joshi",
+      "room": "Lab 1"
+    },
+    {
+      "id": "e10",
+      "slot": "12:15-13:15",
+      "class_id": "TY-CS-A",
+      "subject": "Software Engg",
+      "department": "CS",
+      "is_lab": false,
+      "teacher": "Prof. Sharma",
+      "room": "Room 101"
+    },
+    {
+      "id": "e11",
+      "slot": "12:15-13:15",
+      "class_id": "SY-CS-B",
+      "subject": "Computer Networks",
+      "department": "CS",
+      "is_lab": false,
+      "teacher": "Prof. Deshmukh",
+      "room": "Room 102"
+    },
+    {
+      "id": "e12",
+      "slot": "12:15-13:15",
+      "class_id": "FY-IT-A",
+      "subject": "Database Basics",
+      "department": "IT",
+      "is_lab": false,
+      "teacher": "Prof. Nair",
+      "room": "Room 103"
+    },
+    {
+      "id": "e13",
+      "slot": "14:00-15:00",
+      "class_id": "TY-CS-A",
+      "subject": "AI Basics",
+      "department": "CS",
+      "is_lab": false,
+      "teacher": "Prof. Kulkarni",
+      "room": "Room 101"
+    },
+    {
+      "id": "e14",
+      "slot": "14:00-15:00",
+      "class_id": "FY-IT-A",
+      "subject": "IT Workshop Lab",
+      "department": "IT",
+      "is_lab": true,
+      "teacher": "Prof. Joshi",
+      "room": "Lab 2"
+    },
+    {
+      "id": "e15",
+      "slot": "15:00-16:00",
+      "class_id": "SY-CS-B",
+      "subject": "Web Design",
+      "department": "IT",
+      "is_lab": false,
+      "teacher": "Prof. Nair",
+      "room": "Room 102"
+    }
+  ]
+}

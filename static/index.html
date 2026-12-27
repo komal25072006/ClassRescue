@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassRescue — Smart Timetable Recovery</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>ClassRescue</h1>
+        <p>Instant clash-free timetable fixes &amp; student notices</p>
+      </div>
+    </div>
+    <button id="resetBtn" class="btn btn-secondary">Reset Timetable</button>
+  </header>
+
+  <main class="container">
+    <!-- Issue Input Section -->
+    <section class="card input-section">
+      <h2>1. Report Today's Disruption</h2>
+      <div class="input-row">
+        <input
+          type="text"
+          id="issueInput"
+          placeholder="e.g., Prof. Sharma is on leave, or Sharma on leave and Lab 2 is down"
+        />
+        <button id="analyzeBtn" class="btn btn-primary">Find Solutions</button>
+      </div>
+      <div class="quick-chips">
+        <span>Try:</span>
+        <button class="chip" data-msg="Prof. Sharma is on leave">Prof. Sharma is on leave</button>
+        <button class="chip" data-msg="Lab 2 computers are down">Lab 2 computers are down</button>
+        <button class="chip" data-msg="Room 101 is needed for an event">Room 101 is taken</button>
+        <button class="chip" data-msg="Sharma on leave and Lab 2 is down">Multi: Sharma + Lab 2</button>
+      </div>
+      <div id="statusMsg" class="status-msg hidden"></div>
+    </section>
+
+    <!-- Ranked Options Section -->
+    <section id="optionsSection" class="card hidden">
+      <h2>2. Choose a Ranked Plan (Accept or Reject Suggestions)</h2>
+      <div id="optionsContainer" class="options-grid"></div>
+    </section>
+
+    <!-- Main Workspace: Timetable + Sidebar -->
+    <div class="workspace">
+      <!-- Timetable Grid -->
+      <section class="card timetable-section">
+        <div class="section-header">
+          <h2>Today's Timetable</h2>
+          <div class="legend">
+            <span class="legend-item"><span class="dot dot-affected"></span> Affected</span>
+            <span class="legend-item"><span class="dot dot-changed"></span> Changed</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="timetableGrid">
+            <thead>
+              <tr id="gridHeader"></tr>
+            </thead>
+            <tbody id="gridBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Sidebar: Notices, Fairness, Undo Timeline -->
+      <aside class="sidebar">
+        <!-- Student Notice -->
+        <section class="card notice-section">
+          <div class="section-header">
+            <h2>Student Notice (Max 3 Lines)</h2>
+            <button id="copyNoticeBtn" class="btn btn-small btn-primary">Copy</button>
+          </div>
+          <div class="tabs">
+            <button class="tab active" data-lang="english">English</button>
+            <button class="tab" data-lang="hindi">Hindi</button>
+            <button class="tab" data-lang="marathi">Marathi</button>
+            <button class="tab" data-lang="whatsapp">WhatsApp</button>
+          </div>
+          <pre id="noticeBox" class="notice-box"></pre>
+        </section>
+
+        <!-- Fairness Counter -->
+        <section class="card fairness-section">
+          <h2>Teacher Fairness Counter</h2>
+          <p class="hint">Prefers substitutes with fewest covered classes.</p>
+          <ul id="fairnessList" class="fairness-list"></ul>
+        </section>
+
+        <!-- Undo Timeline -->
+        <section class="card timeline-section">
+          <h2>Undo Timeline</h2>
+          <ul id="timelineList" class="timeline-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
